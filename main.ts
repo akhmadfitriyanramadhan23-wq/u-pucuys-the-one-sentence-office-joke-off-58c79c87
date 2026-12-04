@@ -13,10 +13,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const LINE =
   "After HR banned reply-all, Dave printed the 47-person microwave thread, stapled it to the fridge, and now signs every memo \u201cper my last stapler.\u201d";
 
+const MAX_CHARS = 199;
+
 const chars = [...LINE].length;
 if (/\n/.test(LINE)) throw new Error("entry must be a single line");
-if (chars < 1 || chars > 199)
-  throw new Error(`entry is ${chars} chars, must be 1-199`);
+if (chars < 1 || chars > MAX_CHARS)
+  throw new Error(`entry is ${chars} chars, must be 1-${MAX_CHARS}`);
 
 // Read back what was written so a truncated write can never pass silently.
 mkdirSync("/output", { recursive: true });
